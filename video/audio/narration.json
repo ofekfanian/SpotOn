@@ -1,0 +1,19 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "lines": [
+    { "id": "01-intro", "at": 2.3, "text": "This is SpotOn." },
+    { "id": "02-heard", "at": 5.0, "text": "Heard a new word?" },
+    { "id": "03-spot", "at": 6.8, "text": "Spot it." },
+    { "id": "04-save", "at": 7.4, "text": "Save it." },
+    { "id": "05-master", "at": 8.0, "text": "Master it." },
+    { "id": "06-screen", "at": 9.6, "text": "Your whole day, on one screen." },
+    { "id": "07-gemini", "at": 15.3, "text": "Type a word. Gemini does the rest." },
+    { "id": "08-practice", "at": 21.3, "text": "Five ways to practice, always at your level." },
+    { "id": "09-tutor", "at": 36.0, "text": "Make a mistake? Your tutor gently fixes it." },
+    { "id": "10-grow", "at": 43.4, "text": "Watch yourself grow, every day." },
+    { "id": "11-light", "at": 48.8, "text": "Beautiful in light." },
+    { "id": "12-dark", "at": 50.6, "text": "Stunning in dark." },
+    { "id": "13-outro", "at": 54.6, "text": "SpotOn. Master English, one word at a time." }
+  ]
+}

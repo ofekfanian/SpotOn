@@ -32,9 +32,9 @@ and talk them through with an AI tutor.
 <br>
 <br>
 
-<img src="docs/media/spoton-demo.gif" alt="SpotOn app tour: dashboard, word bank, game modes, AI tutor and dark mode" width="860">
+<img src="docs/media/spoton-demo.webp" alt="SpotOn app tour: dashboard, AI enrichment, five practice modes, AI tutor, progress and dark mode" width="860">
 
-<sub><b><a href="docs/media/spoton-demo.mp4">Watch the full HD tour (54s, MP4)</a></b></sub>
+<sub><b><a href="docs/media/spoton-demo.mp4">▶ Watch the full tour with sound (59s, 1080p)</a></b> · made with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, source in <a href="video/"><code>video/</code></a></sub>
 
 </div>
 

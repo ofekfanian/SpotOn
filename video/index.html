@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SpotOn Promo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Nunito:wght@900&family=Rubik:wght@500&family=Playfair+Display:ital,wght@1,600&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #16181d;
+        --muted: #59606b;
+        --light: #f2f3f7;
+        --dark: #15171e;
+        --grad: linear-gradient(90deg, #4f9fd4 0%, #3fbf9c 55%, #c99a2e 100%);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--light);
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .abs { position: absolute; }
+      .grad {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .he { font-family: "Rubik", sans-serif; direction: rtl; unicode-bidi: isolate; }
+
+      /* background */
+      #bg { background: var(--light); }
+      .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.5; }
+      .bg-letter {
+        position: absolute;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 600;
+        opacity: 0.2;
+      }
+
+      /* big type, split into words that rise through a mask */
+      .big {
+        position: absolute;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.02;
+      }
+      .wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.12em; margin: 0 -0.04em -0.12em; }
+      .wi { display: inline-block; transform-origin: 0 100%; }
+
+      /* phone */
+      .pw { position: absolute; }
+      .phone {
+        position: relative;
+        width: 410px;
+        height: 859px;
+        border-radius: 66px;
+        padding: 12px;
+        background: #121214;
+        box-shadow: 0 60px 120px -30px rgba(25, 35, 70, 0.45), inset 0 0 0 2px #3a3a3e;
+      }
+      .phone > img, .phone .wipe img {
+        display: block;
+        width: 386px;
+        height: 835px;
+        border-radius: 54px;
+        object-fit: cover;
+      }
+
+      .chip {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px 34px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 24px 48px -16px rgba(25, 35, 70, 0.3);
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .dot { width: 20px; height: 20px; border-radius: 50%; }
+
+      /* dark stages */
+      .dark-stage { background: radial-gradient(1200px 700px at 50% 38%, #233041 0%, var(--dark) 62%); }
+      .glow {
+        position: absolute;
+        width: 1000px;
+        height: 1000px;
+        left: 460px;
+        top: -120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(82, 201, 168, 0.3), rgba(91, 168, 217, 0.08) 45%, transparent 70%);
+      }
+      .burst-letter {
+        position: absolute;
+        left: 940px;
+        top: 330px;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 58px;
+        font-weight: 600;
+      }
+      .wordmark { font-family: "Nunito", sans-serif; font-weight: 900; letter-spacing: -0.01em; }
+      .wordmark span { display: inline-block; }
+      .wordmark.grad span { background: linear-gradient(90deg, #5ba8d9 0%, #52c9a8 55%, #d4a840 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .ring { position: absolute; width: 340px; height: 340px; border-radius: 50%; border: 3px solid rgba(82, 201, 168, 0.7); }
+
+      /* carousel */
+      .slot { position: absolute; top: 96px; width: 353px; height: 739px; }
+      .slot .phone { transform: scale(0.86); transform-origin: 0 0; }
+      .label {
+        position: absolute;
+        left: 0;
+        width: 1920px;
+        top: 870px;
+        text-align: center;
+        font-size: 76px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+
+      /* tutor */
+      .bubble {
+        position: absolute;
+        padding: 30px 40px;
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1.35;
+        border-radius: 40px;
+        white-space: nowrap;
+      }
+      .bubble.me {
+        right: 140px;
+        color: #fff;
+        background: linear-gradient(110deg, #4f9fd4, #3fbf9c);
+        border-bottom-right-radius: 12px;
+        box-shadow: 0 22px 44px -18px rgba(82, 201, 168, 0.6);
+      }
+      .bubble.ai {
+        left: 800px;
+        background: #fff;
+        border-bottom-left-radius: 12px;
+        box-shadow: 0 26px 50px -20px rgba(25, 35, 70, 0.3);
+      }
+      .typing { display: flex; gap: 12px; padding: 34px 40px; }
+      .typing span { width: 16px; height: 16px; border-radius: 50%; background: #a8afba; }
+      .hl { position: relative; font-weight: 800; }
+      .underline { position: absolute; left: 0; bottom: -4px; height: 8px; width: 100%; border-radius: 4px; background: var(--grad); transform: scaleX(0); transform-origin: 0 50%; }
+
+      /* progress */
+      .bar { position: absolute; left: 150px; top: 880px; width: 860px; height: 26px; border-radius: 13px; background: rgba(22, 24, 29, 0.08); overflow: hidden; }
+      .bar-fill { width: 100%; height: 100%; border-radius: 13px; background: var(--grad); transform: scaleX(0); transform-origin: 0 50%; }
+
+      .spark { position: absolute; font-size: 54px; color: #d4a840; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59" data-width="1920" data-height="1080" data-motion-blur="on">
+
+      <!-- Global light background -->
+      <div id="bg" class="clip" data-start="0" data-duration="59" data-track-index="0">
+        <div class="blob b1" style="left:-200px;top:-260px;width:900px;height:900px;background:#5ba8d9"></div>
+        <div class="blob b2" style="left:1200px;top:520px;width:950px;height:950px;background:#d4a840;opacity:.32"></div>
+        <div class="blob b3" style="left:700px;top:-420px;width:800px;height:800px;background:#52c9a8;opacity:.36"></div>
+        <div id="bg-letters" class="clip" data-layout-ignore aria-hidden="true"></div>
+      </div>
+
+      <!-- 1. Intro -->
+      <div id="s1" class="clip dark-stage" data-start="0" data-duration="5.4" data-track-index="1">
+        <div class="cam">
+          <div class="glow"></div>
+          <div id="burst" class="clip" data-layout-ignore aria-hidden="true"></div>
+          <div class="ring" id="ring1" style="left:790px;top:150px"></div>
+          <img id="icon1" class="abs" src="assets/logo-dark.png" style="left:810px;top:170px;width:300px" />
+          <div class="abs wordmark grad" id="wm1" style="left:0;width:1920px;top:530px;text-align:center;font-size:220px;line-height:1">
+            <span>S</span><span>p</span><span>o</span><span>t</span><span>O</span><span>n</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Hook -->
+      <div id="s2" class="clip" data-start="4.8" data-duration="4.6" data-track-index="2">
+        <div class="cam">
+          <div id="hq" class="big split" style="left:0;width:1920px;top:450px;text-align:center;font-size:150px">Heard a new <em>word?</em></div>
+          <div class="abs" style="left:0;width:1920px;top:200px;text-align:center">
+            <div id="ha1" class="big" style="position:relative;font-size:190px;line-height:1.1">Spot it.</div>
+            <div id="ha2" class="big" style="position:relative;font-size:190px;line-height:1.1">Save it.</div>
+            <div id="ha3" class="big grad" style="position:relative;font-size:190px;line-height:1.1">Master it.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Dashboard -->
+      <div id="s3" class="clip" data-start="9.2" data-duration="6" data-track-index="3">
+        <div class="cam">
+          <div id="h3" class="big split" style="left:150px;top:330px;font-size:190px">One<br /><em>screen.</em></div>
+          <div id="ph3" class="pw" style="left:1210px;top:110px"><div class="phone"><img src="assets/home.jpg" /></div></div>
+          <div class="chip s3c" style="left:880px;top:250px"><span class="dot" style="background:#f58a2a"></span>2-day streak</div>
+          <div class="chip s3c" style="left:1560px;top:700px"><span class="dot" style="background:#d4a840"></span>395 XP</div>
+        </div>
+      </div>
+
+      <!-- 4. AI enrichment -->
+      <div id="s4" class="clip" data-start="14.8" data-duration="6.6" data-track-index="4">
+        <div class="cam">
+          <div id="h4" class="big split" style="left:150px;top:300px;font-size:150px">Gemini<br />does the<br /><em>rest.</em></div>
+          <div id="ph4a" class="pw" style="left:960px;top:190px"><div class="phone" style="transform:scale(.84);transform-origin:0 0"><img src="assets/add-word.jpg" /></div></div>
+          <div id="ph4b" class="pw" style="left:1340px;top:150px"><div class="phone" style="transform:scale(.88);transform-origin:0 0"><img src="assets/word-detail.jpg" /></div></div>
+          <div id="sparks" data-layout-ignore aria-hidden="true">
+            <span class="spark" style="left:1330px;top:170px">✦</span>
+            <span class="spark" style="left:1700px;top:120px;color:#52c9a8;font-size:40px">✦</span>
+            <span class="spark" style="left:1735px;top:480px;font-size:34px;color:#5ba8d9">✦</span>
+            <span class="spark" style="left:1300px;top:620px;font-size:44px;color:#52c9a8">✦</span>
+            <span class="spark" style="left:1520px;top:70px;font-size:30px">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Practice -->
+      <div id="s5" class="clip" data-start="21" data-duration="14" data-track-index="5">
+        <div class="cam">
+          <div id="h5" class="big split" style="left:0;width:1920px;top:330px;text-align:center;font-size:180px">Five ways<br />to <em>practice.</em></div>
+          <div id="track" class="abs" style="inset:0" data-layout-allow-overflow>
+            <div class="slot" style="left:784px"><div class="phone"><img src="assets/flashcards.jpg" /></div></div>
+            <div class="slot" style="left:1254px"><div class="phone"><img src="assets/blitz.jpg" /></div></div>
+            <div class="slot" style="left:1724px"><div class="phone"><img src="assets/reading.jpg" /></div></div>
+            <div class="slot" style="left:2194px"><div class="phone"><img src="assets/sentences.jpg" /></div></div>
+            <div class="slot" style="left:2664px"><div class="phone"><img src="assets/tutor.jpg" /></div></div>
+          </div>
+          <div class="label">Flashcards</div>
+          <div class="label">60 Second <span class="grad">Blitz</span></div>
+          <div class="label"><span class="grad">Reading</span> Pathways</div>
+          <div class="label"><span class="grad">Fill</span> the Blank</div>
+          <div class="label">AI <span class="grad">Tutor</span></div>
+        </div>
+      </div>
+
+      <!-- 6. Tutor -->
+      <div id="s6" class="clip" data-start="34.6" data-duration="8.8" data-track-index="6">
+        <div class="cam">
+          <div id="ph6" class="pw" style="left:200px;top:110px"><div class="phone"><img src="assets/tutor.jpg" /></div></div>
+          <div id="h6" class="big split" style="left:800px;top:130px;font-size:150px">Your AI <em>tutor.</em></div>
+          <div id="b1" class="bubble me" style="top:430px">Yesterday I go to the beach.</div>
+          <div id="b2" class="bubble ai typing" style="top:600px"><span></span><span></span><span></span></div>
+          <div id="b3" class="bubble ai" style="top:600px">
+            Almost! Say "I <span class="hl">went<span class="underline" id="ul"></span></span>"
+            <div class="he" style="margin-top:12px;color:#2f9c7f;font-size:40px;text-align:right">אתמול הלכתי לים.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Progress -->
+      <div id="s7" class="clip" data-start="43" data-duration="5.8" data-track-index="7">
+        <div class="cam">
+          <div id="h7" class="big split" style="left:150px;top:170px;font-size:150px">Grow<br /><em>every day.</em></div>
+          <div id="xp" class="abs" style="left:150px;top:560px;display:flex;align-items:baseline;gap:24px">
+            <div id="n1" class="grad" style="font-size:230px;font-weight:800;letter-spacing:-0.05em;line-height:1">0</div>
+            <div style="font-size:80px;font-weight:800;color:var(--muted)">XP</div>
+          </div>
+          <div id="xp-pop" class="abs" style="left:760px;top:600px;font-size:56px;font-weight:800;color:#b8860b">+5 XP</div>
+          <div class="bar" id="bar"><div class="bar-fill" id="fill"></div></div>
+          <div id="ph7" class="pw" style="left:1250px;top:110px"><div class="phone"><img src="assets/progress.jpg" /></div></div>
+        </div>
+      </div>
+
+      <!-- 8. Dark mode -->
+      <div id="s8" class="clip" data-start="48.4" data-duration="5.8" data-track-index="8">
+        <div id="s8bg" class="clip" style="background:radial-gradient(1200px 800px at 70% 40%, #233041 0%, #15171e 65%);opacity:0"></div>
+        <div class="cam">
+          <div id="s8l1" class="big split" style="left:150px;top:300px;font-size:190px">In light.</div>
+          <div id="s8l2" class="big split" style="left:150px;top:520px;font-size:190px;color:#eef1f6">In <em>dark.</em></div>
+          <div id="ph8" class="pw" style="left:1210px;top:110px">
+            <div class="phone">
+              <img src="assets/home.jpg" />
+              <div class="wipe" id="wipe" style="position:absolute;left:12px;top:12px;height:835px;width:386px;overflow:hidden;border-radius:54px;clip-path:inset(0 100% 0 0)">
+                <img src="assets/home-dark.jpg" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Outro -->
+      <div id="s9" class="clip dark-stage" data-start="53.8" data-duration="5.2" data-track-index="9">
+        <div class="cam">
+          <div class="glow"></div>
+          <img id="icon9" class="abs" src="assets/logo-dark.png" style="left:845px;top:120px;width:230px" />
+          <div class="abs wordmark grad" id="wm9" style="left:0;width:1920px;top:390px;text-align:center;font-size:200px;line-height:1"><span>SpotOn</span></div>
+          <div id="tag9" class="abs" style="left:0;width:1920px;top:650px;text-align:center;font-size:56px;font-weight:700;letter-spacing:-0.02em;color:#eef1f6">
+            Master English, one word at a time.
+          </div>
+          <div id="url9" class="abs" style="left:0;width:1920px;top:800px;text-align:center;font-size:38px;font-weight:600;color:#7cc0ea">
+            github.com/ofekfanian/SpotOn
+          </div>
+        </div>
+        <div id="fade9" class="clip" style="background:#000;opacity:0"></div>
+      </div>
+
+      <!-- Sound: one pre-mixed track (music bed, effects, narration) -->
+      <audio id="mix" class="clip" src="assets/audio/mix.m4a" data-start="0" data-duration="59" data-track-index="20" data-volume="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        let seed = 20261109;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const COLORS = ["#5ba8d9", "#52c9a8", "#d4a840"];
+        const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        // Split .split headlines into masked words (<em> words get the gradient).
+        $$(".split").forEach((el) => {
+          const out = [];
+          const push = (word, grad) => out.push('<span class="wm"><span class="wi' + (grad ? " grad" : "") + '">' + word + "</span></span>");
+          el.childNodes.forEach((n) => {
+            if (n.nodeType === 3) n.textContent.split(/\s+/).filter(Boolean).forEach((w) => push(w, false));
+            else if (n.nodeName === "BR") out.push("<br>");
+            else if (n.nodeName === "EM") n.textContent.split(/\s+/).filter(Boolean).forEach((w) => push(w, true));
+          });
+          el.innerHTML = out.join(" ").replace(/ <br> /g, "<br>");
+        });
+
+        const bgLetters = $("#bg-letters");
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement("span");
+          el.className = "bg-letter";
+          el.setAttribute("data-layout-ignore", "");
+          el.textContent = ABC[Math.floor(rnd() * 26)];
+          el.style.left = Math.round(rnd() * 1860) + "px";
+          el.style.top = Math.round(rnd() * 1040) + "px";
+          el.style.fontSize = Math.round(44 + rnd() * 56) + "px";
+          el.style.color = COLORS[i % 3];
+          el.dataset.rot = Math.round(-30 + rnd() * 60);
+          bgLetters.appendChild(el);
+        }
+        const burst = $("#burst");
+        for (let i = 0; i < 34; i++) {
+          const el = document.createElement("span");
+          el.className = "burst-letter";
+          el.setAttribute("data-layout-ignore", "");
+          el.textContent = ABC[Math.floor(rnd() * 26)];
+          el.style.color = COLORS[i % 3];
+          const a = (i / 34) * Math.PI * 2;
+          const r = 620 + rnd() * 380;
+          el.dataset.x = Math.round(Math.cos(a) * r * 1.25);
+          el.dataset.y = Math.round(Math.sin(a) * r * 0.75);
+          el.dataset.rot = Math.round(-120 + rnd() * 240);
+          burst.appendChild(el);
+        }
+
+        const tl = gsap.timeline({ paused: true });
+
+        // ---- helpers ----
+        // Scene: soft crossfade in/out plus a slow camera push for its whole life.
+        const scene = (id, start, dur, { fadeIn = true, fadeOut = true } = {}) => {
+          if (fadeIn) tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, start);
+          tl.fromTo(id + " > .cam", { scale: 1.035 }, { scale: 0.985, duration: dur, ease: "sine.inOut" }, start);
+          if (fadeOut) tl.to(id, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, start + dur - 0.6);
+        };
+        // Words rise through their masks with a small tilt that settles.
+        const words = (sel, at, stagger = 0.08) =>
+          tl.fromTo(sel + " .wi", { yPercent: 115, rotation: 6 }, { yPercent: 0, rotation: 0, duration: 1.0, ease: "expo.out", stagger }, at);
+        const wordsOut = (sel, at) =>
+          tl.to(sel + " .wi", { yPercent: -115, rotation: -4, duration: 0.55, ease: "power3.in", stagger: 0.04 }, at);
+        // Phones fly in on a soft spring, then breathe until the scene ends.
+        const phoneIn = (sel, at, from) =>
+          tl.fromTo(sel, { opacity: 0, ...from }, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 1.3, ease: "elastic.out(1, 0.75)" }, at);
+        const breathe = (sel, at, until, amp = 16, period = 2.2) => {
+          const reps = Math.max(1, Math.floor((until - at) / period) - 1);
+          tl.fromTo(sel + " > .phone, " + sel + " .phone", { y: 0 }, { y: -amp, duration: period / 2, ease: "sine.inOut", yoyo: true, repeat: reps }, at);
+        };
+        const count = (sel, to, at, d) => {
+          const o = { v: 0 };
+          tl.to(o, { v: to, duration: d, ease: "power3.out", onUpdate: () => ($(sel).textContent = Math.round(o.v)) }, at);
+        };
+
+        // ---- ambient background ----
+        tl.to(".b1", { x: 260, y: 160, duration: 59, ease: "sine.inOut" }, 0);
+        tl.to(".b2", { x: -300, y: -140, duration: 59, ease: "sine.inOut" }, 0);
+        tl.to(".b3", { x: -200, y: 220, duration: 59, ease: "sine.inOut" }, 0);
+        $$(".bg-letter").forEach((el, i) => {
+          tl.fromTo(el, { rotation: +el.dataset.rot }, { y: i % 2 ? -90 : 90, rotation: +el.dataset.rot + (i % 2 ? 14 : -14), duration: 59, ease: "none" }, 0);
+        });
+
+        // ---- 1. intro (0 - 5.4) ----
+        scene("#s1", 0, 5.4, { fadeIn: false });
+        $$(".burst-letter").forEach((el, i) => {
+          const x = +el.dataset.x, y = +el.dataset.y, rot = +el.dataset.rot;
+          tl.fromTo(el, { x, y, rotation: rot, opacity: 0.7, scale: 1.3 },
+            { x: x * 0.55, y: y * 0.55, rotation: rot * 0.5, opacity: 0.9, scale: 1, duration: 0.6, ease: "sine.out" }, i * 0.012);
+          tl.to(el, { x: 0, y: 0, rotation: 0, opacity: 0, scale: 0.15, duration: 0.7, ease: "power3.in" }, 0.55 + i * 0.012);
+        });
+        tl.fromTo("#s1 .glow", { scale: 0.75, opacity: 0.55 }, { scale: 1, opacity: 1, duration: 2.4, ease: "sine.out" }, 0);
+        tl.fromTo("#icon1", { scale: 0.3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.4, ease: "elastic.out(1, 0.6)" }, 1.0);
+        tl.fromTo("#ring1", { scale: 0.7, opacity: 0.9 }, { scale: 2.8, opacity: 0, duration: 1.6, ease: "expo.out" }, 1.15);
+        tl.fromTo("#wm1 span", { yPercent: 70, opacity: 0, rotation: 8, scale: 0.8 },
+          { yPercent: 0, opacity: 1, rotation: 0, scale: 1, duration: 1.1, ease: "elastic.out(1, 0.7)", stagger: 0.06 }, 1.75);
+        tl.to("#icon1", { y: -10, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.6);
+
+        // ---- 2. hook (4.8 - 9.4) ----
+        scene("#s2", 4.8, 4.6);
+        tl.set("#ha1, #ha2, #ha3", { opacity: 0 }, 0);
+        words("#hq", 5.0);
+        wordsOut("#hq", 6.35);
+        [["#ha1", 6.8], ["#ha2", 7.4], ["#ha3", 8.0]].forEach(([sel, at]) => {
+          tl.fromTo(sel, { yPercent: 40, opacity: 0, scale: 0.9 }, { yPercent: 0, opacity: 1, scale: 1, duration: 0.9, ease: "elastic.out(1, 0.7)" }, at);
+        });
+        tl.to("#ha3", { scale: 1.07, duration: 0.8, ease: "sine.inOut" }, 8.6);
+
+        // ---- 3. dashboard (9.2 - 15.2) ----
+        scene("#s3", 9.2, 6);
+        words("#h3", 9.5, 0.12);
+        phoneIn("#ph3", 9.6, { y: 560, rotation: 8, scale: 0.92 });
+        breathe("#ph3", 10.9, 15.2);
+        tl.fromTo(".s3c", { scale: 0.4, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 1.0, ease: "elastic.out(1, 0.6)", stagger: 0.45 }, 10.9);
+        tl.to(".s3c", { y: -24, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.3 }, 12.0);
+
+        // ---- 4. AI enrichment (14.8 - 21.4) ----
+        scene("#s4", 14.8, 6.6);
+        words("#h4", 15.1, 0.1);
+        phoneIn("#ph4a", 15.3, { y: 520, rotation: -6, scale: 0.94 });
+        tl.to("#ph4a", { rotation: -4, x: -40, duration: 1.2, ease: "sine.inOut" }, 16.6);
+        phoneIn("#ph4b", 16.7, { x: 320, y: 60, rotation: 10, scale: 0.9 });
+        tl.to("#ph4b", { rotation: 2, duration: 1.2, ease: "sine.inOut" }, 18.0);
+        breathe("#ph4b", 18.0, 21.4, 14, 2.4);
+        tl.fromTo("#sparks .spark", { scale: 0, opacity: 0, rotation: -90 },
+          { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "back.out(2.4)", stagger: 0.08 }, 17.4);
+        tl.to("#sparks .spark", { scale: 0.3, opacity: 0, rotation: 90, duration: 0.6, ease: "power2.in", stagger: 0.06 }, 19.0);
+
+        // ---- 5. practice (21 - 35) ----
+        scene("#s5", 21.0, 14);
+        words("#h5", 21.2, 0.1);
+        wordsOut("#h5", 23.0);
+        const slots = $$(".slot"), labels = $$("#s5 .label");
+        tl.set(labels, { opacity: 0 }, 0);
+        tl.set("#track", { opacity: 0 }, 0);
+        tl.fromTo("#track", { x: 700, opacity: 0 }, { x: 0, opacity: 1, duration: 1.3, ease: "expo.out" }, 23.3);
+        const focus = (k, at, d) => {
+          slots.forEach((s, i) => {
+            const on = i === k;
+            tl.to(s, { scale: on ? 1 : 0.8, opacity: on ? 1 : Math.abs(i - k) === 1 ? 0.45 : 0, rotation: on ? 0 : i < k ? -4 : 4,
+              duration: d, ease: "expo.inOut", transformOrigin: "50% 60%" }, at);
+          });
+          tl.to("#track", { x: -470 * k, duration: d, ease: "expo.inOut" }, at);
+        };
+        focus(0, 23.3, 0.01);
+        const STEP = 2.25;
+        [0, 1, 2, 3, 4].forEach((k) => {
+          const at = 23.9 + k * STEP;
+          if (k > 0) focus(k, at - 0.55, 1.0);
+          tl.fromTo(labels[k], { yPercent: 60, opacity: 0, scale: 0.92 }, { yPercent: 0, opacity: 1, scale: 1, duration: 0.8, ease: "expo.out" }, at);
+          if (k < 4) tl.to(labels[k], { yPercent: -40, opacity: 0, duration: 0.35, ease: "power2.in" }, at + STEP - 0.6);
+        });
+
+        // ---- 6. tutor (34.6 - 43.4) ----
+        scene("#s6", 34.6, 8.8);
+        phoneIn("#ph6", 34.7, { x: -320, rotation: -8, scale: 0.94 });
+        breathe("#ph6", 36.0, 43.4, 12, 2.6);
+        words("#h6", 34.9, 0.1);
+        tl.fromTo("#b1", { y: 50, opacity: 0, scale: 0.85, transformOrigin: "100% 100%" }, { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: "elastic.out(1, 0.7)" }, 36.0);
+        tl.fromTo("#b2", { y: 30, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 37.0);
+        $$("#b2 span").forEach((d, i) => tl.fromTo(d, { y: 0 }, { y: -12, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 37.1 + i * 0.12));
+        tl.to("#b2", { opacity: 0, scale: 0.9, duration: 0.2 }, 38.1);
+        tl.fromTo("#b3", { y: 50, opacity: 0, scale: 0.88, transformOrigin: "0% 100%" }, { y: 0, opacity: 1, scale: 1, duration: 1.0, ease: "elastic.out(1, 0.7)" }, 38.15);
+        tl.to("#ul", { scaleX: 1, duration: 0.7, ease: "expo.inOut" }, 39.0);
+        tl.to("#b1, #b3", { y: -10, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.4 }, 39.6);
+
+        // ---- 7. progress (43 - 48.8) ----
+        scene("#s7", 43.0, 5.8);
+        words("#h7", 43.2, 0.1);
+        phoneIn("#ph7", 43.3, { y: 520, rotation: 7, scale: 0.92 });
+        breathe("#ph7", 44.6, 48.8);
+        tl.fromTo("#xp", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, 43.7);
+        tl.fromTo("#bar", { opacity: 0, scaleX: 0.9, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.8, ease: "expo.out" }, 43.9);
+        count("#n1", 395, 44.0, 2.0);
+        tl.to("#fill", { scaleX: 0.65, duration: 1.8, ease: "expo.inOut" }, 44.3);
+        tl.set("#xp-pop", { opacity: 0 }, 0);
+        tl.fromTo("#xp-pop", { y: 20, opacity: 0, scale: 0.6 }, { y: -40, opacity: 1, scale: 1, duration: 0.7, ease: "back.out(2.2)" }, 46.2);
+        tl.to("#xp-pop", { y: -100, opacity: 0, duration: 0.6, ease: "power2.in" }, 47.3);
+
+        // ---- 8. dark mode (48.4 - 54.2) ----
+        scene("#s8", 48.4, 5.8);
+        words("#s8l1", 48.7, 0.1);
+        phoneIn("#ph8", 48.8, { x: 340, rotation: 7, scale: 0.94 });
+        breathe("#ph8", 50.1, 54.2);
+        tl.set("#s8l2 .wi", { yPercent: 115 }, 0);
+        tl.to("#wipe", { clipPath: "inset(0 0% 0 0)", duration: 1.4, ease: "expo.inOut" }, 50.0);
+        tl.to("#s8bg", { opacity: 1, duration: 1.4, ease: "expo.inOut" }, 50.0);
+        tl.to("#s8l1 .wi", { color: "#eef1f6", duration: 1.4, ease: "expo.inOut" }, 50.0);
+        words("#s8l2", 50.6, 0.12);
+
+        // ---- 9. outro (53.8 - 59) ----
+        scene("#s9", 53.8, 5.2, { fadeOut: false });
+        tl.fromTo("#s9 .glow", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: "sine.out" }, 53.8);
+        tl.fromTo("#icon9", { scale: 0.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.3, ease: "elastic.out(1, 0.6)" }, 54.0);
+        tl.fromTo("#wm9", { yPercent: 40, opacity: 0, scale: 1.15 }, { yPercent: 0, opacity: 1, scale: 1, duration: 1.2, ease: "expo.out" }, 54.4);
+        tl.fromTo("#tag9", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 55.3);
+        tl.fromTo("#url9", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "expo.out" }, 56.1);
+        tl.to("#fade9", { opacity: 1, duration: 1.0, ease: "sine.in" }, 58.0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
