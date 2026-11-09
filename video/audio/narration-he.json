@@ -1,0 +1,19 @@
+{
+  "voice": "Sulafat",
+  "style": "Read this in natural, fluent Israeli Hebrew, warm, upbeat and confident, like a modern app promo. Pronounce SpotOn as the English brand name 'Spot On'.",
+  "lines": [
+    { "id": "01-intro", "at": 2.3, "text": "זה SpotOn." },
+    { "id": "02-heard", "at": 5.0, "text": "שמעתם מילה חדשה?" },
+    { "id": "03-spot", "at": 6.8, "text": "תקלטו." },
+    { "id": "04-save", "at": 7.4, "text": "תשמרו." },
+    { "id": "05-master", "at": 8.0, "text": "תשלטו." },
+    { "id": "06-screen", "at": 9.6, "text": "כל היום שלכם, במסך אחד." },
+    { "id": "07-gemini", "at": 15.3, "text": "מקלידים מילה, וג׳מיני עושה את השאר." },
+    { "id": "08-practice", "at": 21.3, "text": "חמש דרכים לתרגל, תמיד ברמה שלכם." },
+    { "id": "09-tutor", "at": 36.0, "text": "טעיתם? המורה שלכם יתקן אתכם בעדינות." },
+    { "id": "10-grow", "at": 43.4, "text": "תראו איך אתם מתקדמים, כל יום." },
+    { "id": "11-light", "at": 48.8, "text": "יפה במצב בהיר." },
+    { "id": "12-dark", "at": 50.6, "text": "מהמם במצב כהה." },
+    { "id": "13-outro", "at": 54.6, "text": "SpotOn. לשלוט באנגלית, מילה אחת בכל פעם." }
+  ]
+}

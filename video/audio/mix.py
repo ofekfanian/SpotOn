@@ -57,12 +57,16 @@ def trim(x, thresh_db=-42):
 music = fit(load(os.path.join(HERE, "music.wav")))
 sfx = fit(load(os.path.join(HERE, "sfx.wav")))
 
-spec = json.load(open(os.path.join(HERE, "narration.json")))
+# Usage: python3 mix.py [narration.json vo mix.m4a]
+#        python3 mix.py narration-he.json vo-he mix-he.m4a
+import sys
+SPEC, VO_DIR, OUT_NAME = (sys.argv[1:4] if len(sys.argv) >= 4 else ("narration.json", "vo", "mix.m4a"))
+spec = json.load(open(os.path.join(HERE, SPEC)))
 vo = np.zeros((N, 2))
 active = np.zeros(N)
 report = []
 for line in spec["lines"]:
-    x = load(os.path.join(HERE, "vo", line["id"] + ".wav"))
+    x = load(os.path.join(HERE, VO_DIR, line["id"] + ".wav"))
     if x.ndim == 2:
         x = x.mean(axis=1)
     x = trim(x)
@@ -90,7 +94,7 @@ mix = np.tanh(mix * 1.1) / 1.1  # gentle safety saturation
 os.makedirs(OUT_DIR, exist_ok=True)
 tmp = os.path.join(HERE, "mix-raw.wav")
 wavfile.write(tmp, SR, mix.astype(np.float32))
-out = os.path.join(OUT_DIR, "mix.m4a")
+out = os.path.join(OUT_DIR, OUT_NAME)
 subprocess.run(
     ["ffmpeg", "-y", "-loglevel", "error", "-i", tmp,
      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), "-c:a", "aac", "-b:a", "192k", out],

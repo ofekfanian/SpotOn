@@ -34,7 +34,7 @@ and talk them through with an AI tutor.
 
 <img src="docs/media/spoton-demo.webp" alt="SpotOn app tour: dashboard, AI enrichment, five practice modes, AI tutor, progress and dark mode" width="860">
 
-<sub><b><a href="docs/media/spoton-demo.mp4">▶ Watch the full tour with sound (59s, 1080p)</a></b> · made with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, source in <a href="video/"><code>video/</code></a></sub>
+<sub><b><a href="docs/media/spoton-demo.mp4">▶ Watch the full tour with sound (59s, 1080p)</a></b> · <b><a href="docs/media/spoton-demo-he.mp4">▶ צפו בגרסה העברית</a></b> · made with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, source in <a href="video/"><code>video/</code></a></sub>
 
 </div>
 
