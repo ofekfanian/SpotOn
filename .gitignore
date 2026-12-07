@@ -29,3 +29,4 @@ SpotOn/GoogleService-Info.plist
 
 # Node tooling (video build)
 node_modules/
+.wrangler/

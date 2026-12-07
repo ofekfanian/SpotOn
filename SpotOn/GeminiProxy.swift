@@ -1,26 +1,22 @@
 import Foundation
+import FirebaseAuth
 
-/// Resolves the Gemini API key from Info.plist (`GeminiAPIKey`), which is
-/// populated at build time by `Config/APIKeys.xcconfig` via $(GEMINI_API_KEY).
-/// The xcconfig is gitignored — copy `APIKeys.example.xcconfig` and paste
-/// your own key. Never hardcode keys in source.
-enum Secrets {
-    static var geminiAPIKey: String {
-        if let key = Bundle.main.infoDictionary?["GeminiAPIKey"] as? String,
-           !key.isEmpty, key != "PASTE_YOUR_KEY_HERE" {
-            return key
-        }
-        print("⚠️ [Secrets] Gemini API key missing — set GEMINI_API_KEY in SpotOn/Config/APIKeys.xcconfig. AI features will fail.")
-        return ""
+/// Gemini is reached through SpotOn's own proxy (`server/gemini-proxy`, a
+/// Cloudflare Worker). The app holds no API key: it sends the signed-in user's
+/// Firebase ID token, the proxy checks it and adds the key on the server.
+enum GeminiProxy {
+    static let baseURL = "https://spoton-gemini.spoton-vocab.workers.dev"
+
+    /// generateContent endpoint for `model` on the proxy.
+    static func url(model: String) -> URL? {
+        URL(string: "\(baseURL)/v1beta/models/\(model):generateContent")
     }
 
-    /// Sends the key in a header, not in the URL, so it never shows up in logged
-    /// URLs. The bundle ID header lets the key be restricted to this iOS app in
-    /// the Google Cloud console (API key restrictions → iOS apps).
-    static func authorizeGemini(_ request: inout URLRequest) {
-        request.setValue(geminiAPIKey, forHTTPHeaderField: "x-goog-api-key")
-        if let bundleID = Bundle.main.bundleIdentifier {
-            request.setValue(bundleID, forHTTPHeaderField: "X-Ios-Bundle-Identifier")
-        }
+    /// Adds the signed-in user's Firebase ID token. Firebase refreshes the token
+    /// on its own when it is close to expiring.
+    static func authorize(_ request: inout URLRequest) async throws {
+        guard let user = Auth.auth().currentUser else { throw URLError(.userAuthenticationRequired) }
+        let token = try await user.getIDToken()
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
     }
 }

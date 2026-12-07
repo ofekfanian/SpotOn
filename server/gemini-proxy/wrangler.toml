@@ -1,0 +1,6 @@
+name = "spoton-gemini"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The Gemini key is a secret, never in this file:
+#   npx wrangler secret put GEMINI_API_KEY

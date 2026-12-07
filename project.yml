@@ -37,7 +37,6 @@ targets:
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         # Filled at build time from SpotOn/Config/APIKeys.xcconfig (gitignored).
-        GeminiAPIKey: $(GEMINI_API_KEY)
         NSCameraUsageDescription: "Take a photo to learn what it is"
         NSPhotoLibraryUsageDescription: "Choose a photo to describe"
         NSMicrophoneUsageDescription: "Talk with the English tutor"

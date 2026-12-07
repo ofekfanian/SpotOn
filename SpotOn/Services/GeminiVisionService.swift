@@ -27,8 +27,7 @@ final class GeminiVisionService {
         "hebrew":"<the same object name in Hebrew>",\
         "description":"<one short, simple English sentence about it>"}
         """
-        let urlString = "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent"
-        guard let url = URL(string: urlString) else { return .failure(.network) }
+        guard let url = GeminiProxy.url(model: model) else { return .failure(.network) }
 
         let body: [String: Any] = [
             "contents": [["role": "user", "parts": [
@@ -41,10 +40,10 @@ final class GeminiVisionService {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        Secrets.authorizeGemini(&request)
         request.httpBody = try? JSONSerialization.data(withJSONObject: body)
 
         do {
+            try await GeminiProxy.authorize(&request)
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return .failure(.network) }
             if http.statusCode == 429 { return .failure(.quotaExceeded) }
