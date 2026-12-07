@@ -4,6 +4,8 @@
 // the signed-in user's Firebase ID token; the worker checks the token, adds the
 // key (a Worker secret) and forwards the request to Google.
 
+import { DurableObject } from "cloudflare:workers";
+
 const FIREBASE_PROJECT_ID = "spoton-cae4c";
 const ISSUER = `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`;
 const JWKS_URL =
@@ -14,6 +16,11 @@ const GEMINI_BASE = "https://generativelanguage.googleapis.com";
 const ALLOWED_MODELS = new Set(["gemini-2.5-flash"]);
 const PATH_PATTERN = /^\/v1beta\/models\/([a-z0-9.\-]+):generateContent$/;
 const MAX_BODY_BYTES = 8 * 1024 * 1024; // room for one photo (Snap & Learn)
+
+// Each user may make this many Gemini calls a day, so one account cannot use
+// up the whole project's free quota. The day turns over at midnight Pacific
+// time, when Google's own daily quota resets (10:00 in Israel).
+const DAILY_LIMIT_PER_USER = 100;
 
 let cachedKeys = null; // { keys: Map<kid, CryptoKey>, expires: ms }
 
@@ -27,8 +34,9 @@ export default {
 
     const auth = request.headers.get("Authorization") || "";
     const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+    let claims;
     try {
-      await verifyFirebaseToken(token);
+      claims = await verifyFirebaseToken(token);
     } catch {
       return error(401, "Sign in required");
     }
@@ -37,6 +45,10 @@ export default {
     if (length > MAX_BODY_BYTES) return error(413, "Request too large");
     const body = await request.arrayBuffer();
     if (body.byteLength > MAX_BODY_BYTES) return error(413, "Request too large");
+
+    const counter = env.USAGE.get(env.USAGE.idFromName(claims.sub));
+    const allowed = await counter.take(pacificDay(), DAILY_LIMIT_PER_USER);
+    if (!allowed) return error(429, "Daily AI limit reached");
 
     const upstream = await fetch(GEMINI_BASE + url.pathname, {
       method: "POST",
@@ -52,6 +64,24 @@ export default {
     });
   },
 };
+
+// MARK: - Per-user daily counter
+
+// One instance per user (named by Firebase uid). A Durable Object handles one
+// call at a time, so two requests at once cannot both slip past the limit.
+export class UsageCounter extends DurableObject {
+  async take(day, limit) {
+    const saved = (await this.ctx.storage.get("usage")) || { day: "", count: 0 };
+    const count = saved.day === day ? saved.count : 0;
+    if (count >= limit) return false;
+    await this.ctx.storage.put("usage", { day, count: count + 1 });
+    return true;
+  }
+}
+
+function pacificDay() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+}
 
 // MARK: - Firebase ID token check (RS256 JWT signed by Google)
 
