@@ -26,6 +26,7 @@ and talk them through with an AI tutor.
 ![iOS](https://img.shields.io/badge/iOS-17%2B-000000?logo=apple&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_·_Firestore_·_RTDB-FFCA28?logo=firebase&logoColor=black)
 ![Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-AI_Tutor_·_Vision_·_Enrichment-4285F4?logo=google&logoColor=white)
+![Apple Vision](https://img.shields.io/badge/Apple_Vision-On--device_Text_Recognition-000000?logo=apple&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/SwiftData-Local_Persistence-8E44AD)
 ![MVVM](https://img.shields.io/badge/Architecture-MVVM-2ECC71)
 
@@ -89,6 +90,7 @@ to your level as you improve. Fully bilingual, English and Hebrew.
 | **60 Second Blitz** | Race the clock. Swipe and tap through your words before time runs out |
 | **Sentence Completion** | Fill in the blank at your level, then see the full Hebrew translation |
 | **Snap and Learn** | Point your camera at anything and Gemini Vision names it in English and Hebrew |
+| **Scan Text** | Photograph a page, a sign or a menu: Apple Vision reads the English text on the device, and you pick which words go into your bank |
 | **AI English Tutor** | Chat or hold a live voice call with a Gemini powered tutor that gently corrects your mistakes |
 | **Idiom of the Day** | 45 curated idioms rotating every 24 hours, with example and Hebrew translation toggles |
 | **Sign in with Google** | One tap authentication alongside classic email and password |
@@ -131,7 +133,7 @@ SpotOn/
 ├── Models/          Word · ReadingPassage · UserProfile · Idiom · ChatMessage
 ├── ViewModels/      Auth (+ LevelSystem) · WordBank · Blitz · Chat · VoiceCall
 ├── Views/           Dashboard · WordBank · Learn Hub · Reading · Settings
-├── Services/        Firestore · RealtimeDatabase · LLMEnrichment · Vision
+├── Services/        Firestore · RealtimeDatabase · LLMEnrichment · GeminiVision · AppleVision
 │                    Speech · SpeechRecognizer · Sound · Friends · Notifications
 ├── Extensions/      CrystalTheme (design system) · helpers
 └── Resources/       vocabulary.json · idioms.json · passages.json · sentences.json

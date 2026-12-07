@@ -40,6 +40,20 @@ struct AddHubView: View {
                             )
                         }
                         .buttonStyle(.plain)
+
+                        NavigationLink {
+                            TextScanView()
+                                .environmentObject(authVM)
+                                .environmentObject(wordBankVM)
+                        } label: {
+                            addCard(
+                                title: "Scan Text",
+                                subtitle: "Photograph a page and pick new words",
+                                icon: "text.viewfinder",
+                                color: .crystalGold
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                     .padding(.horizontal, 24)
 

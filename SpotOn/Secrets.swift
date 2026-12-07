@@ -13,4 +13,14 @@ enum Secrets {
         print("⚠️ [Secrets] Gemini API key missing — set GEMINI_API_KEY in SpotOn/Config/APIKeys.xcconfig. AI features will fail.")
         return ""
     }
+
+    /// Sends the key in a header, not in the URL, so it never shows up in logged
+    /// URLs. The bundle ID header lets the key be restricted to this iOS app in
+    /// the Google Cloud console (API key restrictions → iOS apps).
+    static func authorizeGemini(_ request: inout URLRequest) {
+        request.setValue(geminiAPIKey, forHTTPHeaderField: "x-goog-api-key")
+        if let bundleID = Bundle.main.bundleIdentifier {
+            request.setValue(bundleID, forHTTPHeaderField: "X-Ios-Bundle-Identifier")
+        }
+    }
 }

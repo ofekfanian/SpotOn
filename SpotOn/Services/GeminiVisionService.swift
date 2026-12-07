@@ -1,8 +1,8 @@
 import UIKit
 
 /// Identifies the main object in a photo using Gemini Vision (English + Hebrew).
-final class VisionService {
-    static let shared = VisionService()
+final class GeminiVisionService {
+    static let shared = GeminiVisionService()
     private init() {}
 
     struct Result { let english: String; let hebrew: String; let description: String }
@@ -13,7 +13,6 @@ final class VisionService {
         case unrecognized    // Gemini answered but couldn't identify the object
     }
 
-    private let apiKey = Secrets.geminiAPIKey
     private let model = "gemini-2.5-flash"
 
     func identify(image: UIImage) async -> Swift.Result<Result, Failure> {
@@ -28,7 +27,7 @@ final class VisionService {
         "hebrew":"<the same object name in Hebrew>",\
         "description":"<one short, simple English sentence about it>"}
         """
-        let urlString = "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent?key=\(apiKey)"
+        let urlString = "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent"
         guard let url = URL(string: urlString) else { return .failure(.network) }
 
         let body: [String: Any] = [
@@ -42,6 +41,7 @@ final class VisionService {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        Secrets.authorizeGemini(&request)
         request.httpBody = try? JSONSerialization.data(withJSONObject: body)
 
         do {

@@ -44,7 +44,6 @@ final class LLMEnrichmentService {
         guard var components = URLComponents(string: endpoint) else {
             throw EnrichmentError.badURL
         }
-        components.queryItems = [URLQueryItem(name: "key", value: Secrets.geminiAPIKey)]
         guard let url = components.url else { throw EnrichmentError.badURL }
         return url
     }
@@ -83,6 +82,7 @@ final class LLMEnrichmentService {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        Secrets.authorizeGemini(&request)
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
         return request
     }
