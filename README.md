@@ -74,6 +74,9 @@ to your level as you improve. Fully bilingual, English and Hebrew.
     <td align="center"><img src="docs/screenshots/progress.png" width="190" alt="Weekly progress"><br><sub><b>Progress</b></sub></td>
     <td align="center"><img src="docs/screenshots/home-dark.png" width="190" alt="Dark mode"><br><sub><b>Dark Mode</b></sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/scan-text.png" width="190" alt="Scan Text with Apple Vision"><br><sub><b>Scan Text</b></sub></td>
+  </tr>
 </table>
 
 <br>
