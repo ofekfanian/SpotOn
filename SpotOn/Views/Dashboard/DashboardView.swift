@@ -50,13 +50,6 @@ struct DashboardView: View {
                     header
                     statsRow
                     LevelProgressCard(level: level, xp: rtdb.xp).padding(.horizontal)
-                    if !wordBankVM.dueWords.isEmpty {
-                        DueReviewBanner(count: wordBankVM.dueWords.count) {
-                            session = FlashSession(words: Array(wordBankVM.dueWords.shuffled().prefix(20)))
-                        }
-                        .padding(.horizontal)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
-                    }
                     if let wotd = VocabularyService.shared.wordOfTheDay(level: level) {
                         WordOfDayCard(word: wotd, isSaved: wordBankVM.contains(wotd.word)) { save(wordOfDay: wotd) }
                             .padding(.horizontal)
@@ -126,7 +119,6 @@ struct DashboardView: View {
             .onChange(of: rtdb.hasLoaded) { _, _ in checkAchievements() }
             .onChange(of: rtdb.streak) { _, _ in checkAchievements() }
             .onChange(of: completedPassages.count) { _, _ in checkAchievements() }
-            .animation(.easeInOut(duration: 0.3), value: wordBankVM.dueWords.isEmpty)
             .onChange(of: rtdb.xp) { _, _ in
                 // While a game cover is up the banner would be invisible —
                 // the cover's onDismiss re-checks instead.

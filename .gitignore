@@ -14,3 +14,18 @@ xcuserdata/
 
 # Firebase config (per-developer; get yours from the Firebase console)
 SpotOn/GoogleService-Info.plist
+
+# Any other local secrets (env files, signing certificates, provisioning profiles)
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+
+# Claude Code local settings (may hold personal paths and permissions)
+.claude/
+
+# Node tooling (video build)
+node_modules/

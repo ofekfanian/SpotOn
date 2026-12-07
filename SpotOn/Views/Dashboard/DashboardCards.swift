@@ -71,31 +71,6 @@ struct LevelProgressCard: View {
     }
 }
 
-// MARK: - Reviews due
-
-struct DueReviewBanner: View {
-    let count: Int
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: "arrow.clockwise.circle.fill").font(.title2).foregroundColor(.orange)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(count) word\(count == 1 ? "" : "s") due for review").font(.subheadline.bold())
-                    Text("Review now to lock them into memory").font(.caption).foregroundColor(.secondary)
-                }
-                Spacer()
-                Text("Review").font(.caption.bold()).foregroundColor(.white)
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .background(Color.orange).cornerRadius(10)
-            }
-            .dashboardCard(tint: .orange)
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 // MARK: - Word of the Day
 
 struct WordOfDayCard: View {

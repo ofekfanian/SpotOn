@@ -6,7 +6,7 @@ struct SnapLearnView: View {
     @Environment(\.colorScheme) private var scheme
 
     @State private var image: UIImage?
-    @State private var result: VisionService.Result?
+    @State private var result: GeminiVisionService.Result?
     @State private var isLoading = false
     @State private var errorMsg: String?
     @State private var added = false
@@ -71,7 +71,7 @@ struct SnapLearnView: View {
         .padding(.horizontal)
     }
 
-    private func resultCard(_ result: VisionService.Result) -> some View {
+    private func resultCard(_ result: GeminiVisionService.Result) -> some View {
         VStack(spacing: 14) {
             HStack(spacing: 10) {
                 Text(result.english.capitalized).font(.title.bold()).foregroundStyle(LinearGradient.crystal)
@@ -104,7 +104,7 @@ struct SnapLearnView: View {
     private func handleNewImage(_ newImage: UIImage) {
         image = newImage; result = nil; errorMsg = nil; added = false; isLoading = true
         Task {
-            let outcome = await VisionService.shared.identify(image: newImage)
+            let outcome = await GeminiVisionService.shared.identify(image: newImage)
             await MainActor.run {
                 isLoading = false
                 switch outcome {
@@ -121,7 +121,7 @@ struct SnapLearnView: View {
         }
     }
 
-    private func addToWordBank(_ result: VisionService.Result) async {
+    private func addToWordBank(_ result: GeminiVisionService.Result) async {
         guard let uid = authVM.user?.uid else { return }
         let level = authVM.userProfile?.level ?? "intermediate"
         // Already saved earlier: show it as added, but award no XP twice.
