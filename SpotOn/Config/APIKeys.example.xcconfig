@@ -6,6 +6,9 @@
 //   2. Paste your Gemini API key below (get one at https://aistudio.google.com/apikey)
 //   3. APIKeys.xcconfig is gitignored — your key never leaves your machine.
 //
-// The key flows: xcconfig → Info.plist (GeminiAPIKey = $(GEMINI_API_KEY)) → Secrets.swift
+// The app itself no longer uses this key: it calls Gemini through the proxy in
+// server/gemini-proxy, which holds the key as a Cloudflare secret
+//   (cd server/gemini-proxy && npx wrangler secret put GEMINI_API_KEY).
+// The key here is only read by local scripts such as video/audio/tts_gemini.py.
 
 GEMINI_API_KEY = PASTE_YOUR_KEY_HERE

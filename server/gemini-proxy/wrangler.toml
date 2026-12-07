@@ -1,0 +1,15 @@
+name = "spoton-gemini"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The Gemini key is a secret, never in this file:
+#   npx wrangler secret put GEMINI_API_KEY
+
+# Per-user daily limit on Gemini calls (see UsageCounter in src/index.js).
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]

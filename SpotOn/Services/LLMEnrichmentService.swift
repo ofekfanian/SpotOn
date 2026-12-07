@@ -16,19 +16,17 @@ struct WordEnrichment {
 
 // MARK: - Service
 
-/// Calls Gemini 1.5 Flash to enrich a user-added word with structured metadata.
+/// Calls Gemini 2.5 Flash (through the SpotOn proxy) to enrich a user-added word with structured metadata.
 /// All network work is performed off the main thread via async/await.
 final class LLMEnrichmentService {
     static let shared = LLMEnrichmentService()
 
-    private let endpoint =
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
-
     private init() {}
 
     func enrich(word: String) async throws -> WordEnrichment {
-        let url = try buildURL()
-        let request = try buildRequest(url: url, word: word)
+        guard let url = GeminiProxy.url(model: "gemini-2.5-flash") else { throw EnrichmentError.badURL }
+        var request = try buildRequest(url: url, word: word)
+        try await GeminiProxy.authorize(&request)
         let (data, response) = try await URLSession.shared.data(for: request)
 
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
@@ -39,14 +37,6 @@ final class LLMEnrichmentService {
     }
 
     // MARK: - Request helpers
-
-    private func buildURL() throws -> URL {
-        guard var components = URLComponents(string: endpoint) else {
-            throw EnrichmentError.badURL
-        }
-        guard let url = components.url else { throw EnrichmentError.badURL }
-        return url
-    }
 
     private func buildRequest(url: URL, word: String) throws -> URLRequest {
         let prompt = """
@@ -82,7 +72,6 @@ final class LLMEnrichmentService {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        Secrets.authorizeGemini(&request)
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
         return request
     }

@@ -85,8 +85,7 @@ class ChatViewModel: ObservableObject {
     }
 
     private func callGemini() async throws -> String {
-        let urlString = "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent"
-        guard let url = URL(string: urlString) else { throw URLError(.badURL) }
+        guard let url = GeminiProxy.url(model: model) else { throw URLError(.badURL) }
         // Gemini rejects a conversation whose first turn is `model`, so drop any
         // leading assistant messages (e.g. the local greeting, or an old assistant
         // reply that slid to the front of the history window).
@@ -113,7 +112,7 @@ class ChatViewModel: ObservableObject {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        Secrets.authorizeGemini(&request)
+        try await GeminiProxy.authorize(&request)
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }

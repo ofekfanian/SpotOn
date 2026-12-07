@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      // Profiles are readable by signed-in users: adding a friend looks a user
+      // up by invite code, and the leaderboard shows friends' names and XP.
+      allow read: if signedIn();
+      allow create, delete: if isOwner(uid);
+
+      // The owner may change anything on their profile. Anyone else may only
+      // add their own uid to friendUIDs (FriendsService.addFriend), nothing more.
+      allow update: if isOwner(uid) || (
+        signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['friendUIDs'])
+        && request.resource.data.friendUIDs.toSet().hasAll(resource.data.get('friendUIDs', []))
+        && request.resource.data.friendUIDs.toSet()
+             .difference(resource.data.get('friendUIDs', []).toSet())
+             .hasOnly([request.auth.uid])
+      );
+
+      // Words: the owner reads and writes them; friends may read them (the
+      // leaderboard counts a friend's words).
+      match /words/{wordId} {
+        allow read: if isOwner(uid) || (
+          signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/users/$(uid)).data.get('friendUIDs', [])
+        );
+        allow write: if isOwner(uid);
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@
 		6E7F8A9B0C1D2E3F4A5B6C7D /* DailyQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6E7F8A9B0C1D2E3F4A5B6C /* DailyQuizView.swift */; };
 		497C1BA8DB4FB1E95E92047D /* FriendsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E0D0405431E5A56CE51EABF /* FriendsService.swift */; };
 		519143D04083B58061131727 /* AppEnv.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C0585BE1F444054ECFF745 /* AppEnv.swift */; };
-		558DCEB00454DE0D6EFCE2B8 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E9DF7A060AD45801669B172 /* Secrets.swift */; };
+		558DCEB00454DE0D6EFCE2B8 /* GeminiProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E9DF7A060AD45801669B172 /* GeminiProxy.swift */; };
 		5BD0DDDCD10E956D7C1FA13C /* LeaderboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C2D6563AE7DEB5DB38CD9D /* LeaderboardViewModel.swift */; };
 		5DA2964674FB2BAE01A628A2 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A58A644B894972DCADB22079 /* MainTabView.swift */; };
 		5F7DD922653479A3C57E86D8 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FA8BB2DE8B5EE57BD4CDD0 /* SplashView.swift */; };
@@ -118,7 +118,7 @@
 		2E10AE507BD2D043112FA8C5 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		39F6993209E3C50A35F9F3D2 /* RealtimeDatabaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeDatabaseService.swift; sourceTree = "<group>"; };
 		F6E5D4C3B2A1F0E9D8C7B6A5 /* SoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundService.swift; sourceTree = "<group>"; };
-		3E9DF7A060AD45801669B172 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
+		3E9DF7A060AD45801669B172 /* GeminiProxy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiProxy.swift; sourceTree = "<group>"; };
 		3F145C5E53D634B90AEA9350 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		4081FFFF5C7A568E79C4EAA1 /* WordBankViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordBankViewModel.swift; sourceTree = "<group>"; };
 		457E9B072D61209FFB847936 /* SnapLearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapLearnView.swift; sourceTree = "<group>"; };
@@ -343,7 +343,7 @@
 				95FBD3D15994CA56BE75E53C /* ContentView.swift */,
 				5C212CB32172B08F9D41697F /* GoogleService-Info.plist */,
 				B399331C0D4CAB61A3AE77A7 /* Info.plist */,
-				3E9DF7A060AD45801669B172 /* Secrets.swift */,
+				3E9DF7A060AD45801669B172 /* GeminiProxy.swift */,
 				4E63E0951878DE9570667841 /* SpotOn.entitlements */,
 				A40783D60FF7B78137BA7A26 /* SpotOnApp.swift */,
 				DC06B4806FD6BF7C424D9C94 /* Extensions */,
@@ -627,7 +627,7 @@
 				ABFC3F7BAD46440783C6CE29 /* ProfileImageStore.swift in Sources */,
 				E42602C594591D8E96090E1C /* RealtimeDatabaseService.swift in Sources */,
 				A5B6C7D8E9F0A1B2C3D4E5F6 /* SoundService.swift in Sources */,
-				558DCEB00454DE0D6EFCE2B8 /* Secrets.swift in Sources */,
+				558DCEB00454DE0D6EFCE2B8 /* GeminiProxy.swift in Sources */,
 				720A51BFE0C3D100CB43F289 /* SentenceCompletionView.swift in Sources */,
 				D055CCC4A31FBB0C5E09459B /* SettingsView.swift in Sources */,
 				0D2F88EF26762B8DD6CEA838 /* SnapLearnView.swift in Sources */,
